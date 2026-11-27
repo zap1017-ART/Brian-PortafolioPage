@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Selected character design and visual development works by Brian Chang.">
+  <meta name="theme-color" content="#080b09">
+  <title>Works — Brian Chang</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles/variables.css">
+  <link rel="stylesheet" href="./styles/global.css">
+  <link rel="stylesheet" href="./styles/components.css">
+  <link rel="stylesheet" href="./pages/projects.css">
+  <script type="module" src="./pages/projects.js"></script>
+</head>
+<body data-page="projects">
+  <div id="site-header"></div>
+
+  <main class="works-page" id="top">
+    <!-- Persistent 3-Column Architectural Grid Rails (matches video background hairlines) -->
+    <div class="works-rails" aria-hidden="true">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <!-- Centered Minimalist Header -->
+    <section class="works-intro">
+      <div class="works-intro__inner reveal">
+        <p class="works-intro__kicker">Selected<br>Works</p>
+        <div class="filter-bar" id="project-filters" aria-label="Filter projects">
+          <button class="filter-button" data-filter="Character Design">Character Design</button>
+          <button class="filter-button" data-filter="Prop Design">Prop Design</button>
+          <button class="filter-button" data-filter="Illustration">Illustration</button>
+          <button class="filter-button" data-filter="Other">Other</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-Column Parallax Staggered Gallery -->
+    <section class="works-gallery-section" aria-label="Works gallery">
+      <div class="works-columns" id="all-projects" aria-live="polite">
+        <div class="works-col" data-parallax-speed="-0.14" id="works-col-0"></div>
+        <div class="works-col works-col--center" data-parallax-speed="0.06" id="works-col-1"></div>
+        <div class="works-col" data-parallax-speed="-0.18" id="works-col-2"></div>
+      </div>
+
+      <!-- Right-aligned "Load more" editorial trigger matching video 00:13 - 00:15 -->
+      <div class="works-loadmore-row" id="works-loadmore-row" hidden>
+        <div class="works-loadmore-spacer"></div>
+        <div class="works-loadmore-spacer"></div>
+        <div class="works-loadmore-cell">
+          <button class="works-loadmore-btn" id="load-more-works" type="button">
+            <span>Load more</span>
+            <span class="works-loadmore-line" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Oversized Minimalist Closing Statement (matches "WE DO" kinetic typography at end of video) -->
+    <section class="works-statement" id="works-statement">
+      <div class="works-statement__inner">
+        <span class="works-statement__eyebrow">02 / DISCIPLINE &amp; CRAFT</span>
+        <h2 class="works-statement__title" id="kinetic-statement">WE DESIGN</h2>
+      </div>
+    </section>
+
+    <div id="project-modal-root"></div>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

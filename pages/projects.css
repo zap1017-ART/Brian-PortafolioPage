@@ -1,0 +1,531 @@
+/* Works Page — Architectural 3-Column Staggered Parallax Gallery */
+.works-page {
+  position: relative;
+  background-color: var(--void-black);
+  color: var(--moonlight-text);
+  overflow-x: clip;
+}
+
+/* Full-height 3-column vertical architectural grid lines */
+.works-rails {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.works-rails span {
+  border-right: 1px solid rgba(var(--moonlight-text-rgb), 0.08);
+  height: 100%;
+}
+
+.works-rails span:last-child {
+  border-right: 0;
+}
+
+/* Centered Minimal Header (matches "Our Featured Projects" in video) */
+.works-intro {
+  position: relative;
+  z-index: 2;
+  padding: clamp(160px, 22vh, 230px) 24px clamp(64px, 9vh, 100px);
+  text-align: center;
+}
+
+.works-intro__inner {
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+.works-intro__kicker {
+  margin: 0 0 28px;
+  font-family: var(--font-body);
+  font-size: clamp(15px, 1.3vw, 18px);
+  font-weight: 400;
+  line-height: 1.45;
+  letter-spacing: 0.02em;
+  color: var(--moonlight-text);
+}
+
+/* Category picker cards collapse into a compact filter row after selection */
+.filter-bar {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: 100%;
+  max-width: 920px;
+  margin: 0 auto;
+  gap: clamp(10px, 1.3vw, 18px);
+  transition: max-width 0.55s var(--ease), gap 0.55s var(--ease);
+}
+
+#project-filters {
+  view-transition-name: works-category-picker;
+}
+
+::view-transition-old(works-category-picker) {
+  animation: category-picker-out 0.2s ease both;
+}
+
+::view-transition-new(works-category-picker) {
+  animation: category-picker-in 0.4s var(--ease) both;
+}
+
+@keyframes category-picker-out {
+  to { opacity: 0; transform: translateY(-6px); }
+}
+
+@keyframes category-picker-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.filter-button {
+  position: relative;
+  min-width: 0;
+  min-height: 84px;
+  padding: 18px 14px;
+  border: 1px solid var(--line-subtle);
+  background: var(--glass-card);
+  color: var(--silver-branch);
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  transition:
+    min-height 0.55s var(--ease),
+    padding 0.55s var(--ease),
+    color 0.25s var(--ease),
+    border-color 0.25s var(--ease),
+    background 0.25s var(--ease),
+    transform 0.35s var(--ease);
+}
+
+.filter-button:hover {
+  border-color: var(--line-strong);
+  background: var(--bark-surface);
+  color: var(--moonlight-text);
+  transform: translateY(-3px);
+}
+
+.filter-bar.is-compact {
+  display: inline-flex;
+  width: fit-content;
+  max-width: 100%;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 26px;
+}
+
+.filter-bar.is-compact .filter-button {
+  min-height: 0;
+  padding: 6px 0;
+  border-color: transparent;
+  background: transparent;
+}
+
+.filter-bar.is-compact .filter-button:hover {
+  background: transparent;
+  transform: none;
+}
+
+.filter-button::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 1px;
+  background: var(--marigold-gold);
+  transition: width 0.3s var(--ease);
+}
+
+.filter-button:hover,
+.filter-button.is-active {
+  color: var(--moonlight-text);
+}
+
+.filter-button.is-active::after {
+  width: 100%;
+}
+
+.filter-button.is-active {
+  border-color: rgba(var(--crimson-petal-rgb), 0.55);
+  background: rgba(var(--crimson-petal-rgb), 0.08);
+  color: var(--crimson-petal);
+}
+
+.filter-bar.is-compact .filter-button.is-active {
+  border-color: transparent;
+  background: transparent;
+  color: var(--crimson-petal);
+}
+
+.filter-bar.is-compact .filter-button.is-active::after {
+  background: var(--crimson-petal);
+}
+
+/* 3-Column Full-Bleed Staggered Parallax Grid */
+.works-gallery-section {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding-bottom: 40px;
+}
+
+.works-columns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 1.5vw, 24px);
+  padding-inline: clamp(14px, 1.5vw, 24px);
+  align-items: start;
+}
+
+#all-projects {
+  view-transition-name: works-gallery;
+}
+
+#load-more-works {
+  view-transition-name: works-archive-toggle;
+}
+
+::view-transition-old(works-gallery) {
+  animation: works-gallery-out 0.2s ease both;
+}
+
+::view-transition-new(works-gallery) {
+  animation: works-gallery-in 0.42s var(--ease) both;
+}
+
+::view-transition-old(works-archive-toggle) {
+  animation: works-control-out 0.16s ease both;
+}
+
+::view-transition-new(works-archive-toggle) {
+  animation: works-control-in 0.3s var(--ease) both;
+}
+
+@keyframes works-gallery-out {
+  to { opacity: 0; transform: translateY(-8px); }
+}
+
+@keyframes works-gallery-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes works-control-out {
+  to { opacity: 0; transform: translateY(-4px); }
+}
+
+@keyframes works-control-in {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.works-col {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(14px, 1.5vw, 24px);
+  will-change: transform;
+  transition: transform 0.08s linear;
+}
+
+/* Initial vertical stagger matching the video's asymmetric entry */
+.works-col:nth-child(1) {
+  margin-top: 48px;
+}
+
+.works-col--center {
+  margin-top: 0;
+}
+
+.works-col:nth-child(3) {
+  margin-top: 64px;
+}
+
+/* Gallery Card — Full-Bleed Edge-to-Edge Media Tile */
+.work-tile {
+  position: relative;
+  overflow: hidden;
+  background: var(--canopy-black);
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(36px);
+  transition: opacity 0.85s var(--ease), transform 0.85s var(--ease);
+}
+
+.work-tile.is-inview {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Varied architectural aspect ratios across columns to mirror video rhythm */
+.works-col:nth-child(1) .work-tile:nth-child(odd) {
+  aspect-ratio: 4 / 4.7;
+}
+.works-col:nth-child(1) .work-tile:nth-child(even) {
+  aspect-ratio: 4 / 3.4;
+}
+
+.works-col:nth-child(2) .work-tile:nth-child(odd) {
+  aspect-ratio: 4 / 5.1;
+}
+.works-col:nth-child(2) .work-tile:nth-child(even) {
+  aspect-ratio: 4 / 3.9;
+}
+
+.works-col:nth-child(3) .work-tile:nth-child(odd) {
+  aspect-ratio: 4 / 3.7;
+}
+.works-col:nth-child(3) .work-tile:nth-child(even) {
+  aspect-ratio: 4 / 4.8;
+}
+
+.work-tile__media {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.work-tile__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.01);
+  transition: transform 0.9s var(--ease), filter 0.6s var(--ease);
+}
+
+.work-tile:hover .work-tile__media img,
+.work-tile:focus-visible .work-tile__media img {
+  transform: scale(1.065);
+  filter: contrast(1.06) brightness(1.04);
+}
+
+/* Subtle bottom metadata reveal on hover (keeps default state clean like video) */
+.work-tile__caption {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 28px 22px 20px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  background: linear-gradient(180deg, transparent 0%, rgba(var(--void-black-rgb), 0.88) 100%);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.35s var(--ease), transform 0.35s var(--ease);
+}
+
+.work-tile:hover .work-tile__caption,
+.work-tile:focus-visible .work-tile__caption {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.work-tile__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 28px;
+  line-height: 0.95;
+  letter-spacing: 0.03em;
+  color: var(--moonlight-text);
+}
+
+.work-tile__meta {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--marigold-gold);
+}
+
+.work-tile__year {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--crimson-petal);
+}
+
+/* "Load more" Editorial Trigger in Right Column (matches video 00:13 - 00:15) */
+.works-loadmore-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: clamp(54px, 8vw, 96px) clamp(14px, 1.5vw, 24px) clamp(40px, 6vw, 72px);
+}
+
+.works-loadmore-row[hidden] {
+  display: none;
+}
+
+.works-loadmore-cell {
+  padding-left: clamp(8px, 1vw, 16px);
+}
+
+.works-loadmore-btn {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  max-width: 340px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--moonlight-text);
+  cursor: pointer;
+  font-family: var(--font-display);
+  font-size: clamp(32px, 4vw, 56px);
+  font-weight: 400;
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+  text-align: left;
+  transition: color 0.3s var(--ease);
+}
+
+.works-loadmore-line {
+  display: block;
+  width: 100%;
+  height: 1px;
+  background: rgba(var(--moonlight-text-rgb), 0.35);
+  position: relative;
+  overflow: hidden;
+}
+
+.works-loadmore-line::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--marigold-gold);
+  transform: translateX(-101%);
+  transition: transform 0.45s var(--ease);
+}
+
+.works-loadmore-btn:hover {
+  color: var(--marigold-gold);
+}
+
+.works-loadmore-btn:hover .works-loadmore-line::after {
+  transform: translateX(0);
+}
+
+/* Oversized Kinetic Statement ("WE DO" / "WE DESIGN" reveal at bottom of video) */
+.works-statement {
+  position: relative;
+  z-index: 2;
+  padding: clamp(80px, 12vh, 140px) clamp(20px, 4vw, 56px) clamp(110px, 15vh, 170px);
+  border-top: 1px solid rgba(var(--moonlight-text-rgb), 0.08);
+}
+
+.works-statement__eyebrow {
+  display: block;
+  margin-bottom: 18px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--marigold-gold);
+}
+
+.works-statement__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(68px, 13.5vw, 210px);
+  line-height: 0.9;
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+  color: var(--moonlight-text);
+  will-change: transform, opacity;
+  transform: translateY(48px);
+  opacity: 0.15;
+  transition: transform 0.7s var(--ease), opacity 0.7s var(--ease);
+}
+
+.works-statement__title.is-revealed {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 900px) {
+  .works-rails,
+  .works-columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .works-rails span:nth-child(3) {
+    display: none;
+  }
+  .works-col:nth-child(3) {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 0;
+  }
+  .works-loadmore-row {
+    grid-template-columns: 1fr 1fr;
+  }
+  .works-loadmore-spacer:first-child {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .filter-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 480px;
+  }
+  .filter-bar.is-compact {
+    width: 100%;
+    max-width: 480px;
+    gap: 8px 18px;
+  }
+  .filter-button {
+    min-height: 72px;
+    padding: 16px 8px;
+    letter-spacing: 0.1em;
+  }
+  .filter-bar.is-compact .filter-button {
+    min-height: 0;
+    padding: 6px 0;
+  }
+  .works-rails {
+    grid-template-columns: 1fr;
+  }
+  .works-rails span:nth-child(2) {
+    display: none;
+  }
+  .works-columns {
+    grid-template-columns: 1fr;
+  }
+  .works-col:nth-child(1),
+  .works-col:nth-child(3) {
+    margin-top: 0;
+    display: flex;
+  }
+  .works-loadmore-row {
+    grid-template-columns: 1fr;
+  }
+  .works-loadmore-spacer {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(works-gallery),
+  ::view-transition-old(works-gallery),
+  ::view-transition-new(works-gallery),
+  ::view-transition-group(works-category-picker),
+  ::view-transition-old(works-category-picker),
+  ::view-transition-new(works-category-picker),
+  ::view-transition-group(works-archive-toggle),
+  ::view-transition-old(works-archive-toggle),
+  ::view-transition-new(works-archive-toggle) {
+    animation-duration: 0.01ms !important;
+  }
+}

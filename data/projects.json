@@ -1,0 +1,144 @@
+{
+  "projects": [
+    {
+      "id": "project-001",
+      "title": "The Wanderer",
+      "category": "Character Design",
+      "year": 2026,
+      "description": "A solitary traveler shaped by long journeys and the objects collected along the way. This exploration focuses on layered clothing, a readable silhouette and personal details that suggest a story without explaining everything.",
+      "role": "Character exploration, costume and prop design",
+      "thumbnail": "./assets/images/character-01.svg",
+      "cover": "./assets/images/character-01.svg",
+      "featured": true,
+      "tags": [
+        "Fantasy",
+        "Silhouette",
+        "Costume"
+      ],
+      "imageAlt": "Stylized fantasy wanderer character concept art"
+    },
+    {
+      "id": "project-002",
+      "title": "Ashen Guard",
+      "category": "Character Design",
+      "year": 2026,
+      "description": "A ceremonial protector designed around weight, restraint and a strong geometric silhouette. Armor shapes and warm accents help communicate both authority and vulnerability.",
+      "role": "Character design and visual research",
+      "thumbnail": "./assets/images/character-02.svg",
+      "cover": "./assets/images/character-02.svg",
+      "featured": true,
+      "tags": [
+        "Fantasy",
+        "Armor",
+        "Shape language"
+      ],
+      "imageAlt": "Armored guardian character concept art"
+    },
+    {
+      "id": "project-003",
+      "title": "Morrow Beast",
+      "category": "Other",
+      "year": 2025,
+      "description": "A creature study exploring the relationship between anatomy, environment and behavior. The design uses an exaggerated profile and contrasting organic forms to create a memorable read.",
+      "role": "Creature ideation and shape exploration",
+      "thumbnail": "./assets/images/character-03.svg",
+      "cover": "./assets/images/character-03.svg",
+      "featured": true,
+      "tags": [
+        "Creature",
+        "Anatomy",
+        "Exploration"
+      ],
+      "imageAlt": "Fantasy creature concept art"
+    },
+    {
+      "id": "project-004",
+      "title": "Signal / 09",
+      "category": "Illustration",
+      "year": 2025,
+      "description": "A visual development exercise for a science-fiction setting. Costume, equipment and graphic markings suggest the character's role in a larger world.",
+      "role": "Visual direction and costume study",
+      "thumbnail": "./assets/images/character-04.svg",
+      "cover": "./assets/images/character-04.svg",
+      "featured": false,
+      "tags": [
+        "Sci-fi",
+        "Visual development",
+        "Props"
+      ],
+      "imageAlt": "Science fiction character visual development"
+    },
+    {
+      "id": "project-005",
+      "title": "Red Pilgrim",
+      "category": "Character Design",
+      "year": 2025,
+      "description": "A character built around contrast: a quiet posture paired with a bold color accent. The study explores how a limited palette can guide attention and support personality.",
+      "role": "Character design and color exploration",
+      "thumbnail": "./assets/images/character-05.svg",
+      "cover": "./assets/images/character-05.svg",
+      "featured": false,
+      "tags": [
+        "Fantasy",
+        "Color",
+        "Personality"
+      ],
+      "imageAlt": "Red-accented fantasy character concept art"
+    },
+    {
+      "id": "project-006",
+      "title": "The Deep / Habitat",
+      "category": "Other",
+      "year": 2024,
+      "description": "An environmental creature concept that borrows visual cues from deep-sea life. Scale, bioluminescent accents and a compact silhouette establish its relationship with the habitat.",
+      "role": "Creature and environment exploration",
+      "thumbnail": "./assets/images/character-06.svg",
+      "cover": "./assets/images/character-06.svg",
+      "featured": false,
+      "tags": [
+        "Creature",
+        "Environment",
+        "Sci-fi"
+      ],
+      "imageAlt": "Deep sea inspired creature concept art"
+    }
+  ],
+  "archive": [
+    {
+      "id": "study-007",
+      "title": "Canopy Sentinel",
+      "category": "Character Design",
+      "year": 2024,
+      "description": "Nocturnal forest scout study exploring layered cloak silhouettes, botanical camouflage, and bioluminescent lantern props.",
+      "role": "Silhouette & costume exploration",
+      "thumbnail": "./assets/images/character-02.svg",
+      "cover": "./assets/images/character-02.svg",
+      "tags": ["Character", "Silhouette", "Atmosphere"],
+      "imageAlt": "Canopy Sentinel character concept"
+    },
+    {
+      "id": "study-008",
+      "title": "Solstice Hound",
+      "category": "Other",
+      "year": 2024,
+      "description": "Quadruped creature anatomy study inspired by alpine fauna and ancient stone carvings.",
+      "role": "Creature anatomy & surface study",
+      "thumbnail": "./assets/images/character-06.svg",
+      "cover": "./assets/images/character-06.svg",
+      "tags": ["Creature", "Anatomy", "Study"],
+      "imageAlt": "Solstice Hound creature concept"
+    },
+    {
+      "id": "study-009",
+      "title": "Vesper Outpost",
+      "category": "Illustration",
+      "year": 2024,
+      "description": "Architectural keyframe and lighting mood study examining warm interior light against cold twilight mist.",
+      "role": "Mood, lighting & prop language",
+      "thumbnail": "./assets/images/character-01.svg",
+      "cover": "./assets/images/character-01.svg",
+      "tags": ["Visual Development", "Lighting", "Worldbuilding"],
+      "imageAlt": "Vesper Outpost visual development"
+    }
+  ]
+}

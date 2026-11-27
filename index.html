@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Brian Chang — character concept art and visual development portfolio.">
+  <meta name="theme-color" content="#080b09">
+  <title>Brian Chang — Character Concept Artist</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles/variables.css">
+  <link rel="stylesheet" href="./styles/global.css">
+  <link rel="stylesheet" href="./styles/components.css">
+  <link rel="stylesheet" href="./pages/index.css">
+  <script type="module" src="./pages/index.js"></script>
+</head>
+<body data-page="home">
+  <div id="site-header"></div>
+  <main>
+    <section class="hero scroll-gradient" id="top">
+      <div class="hero__slices" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <div class="hero__clouds" aria-hidden="true"></div>
+
+      <div class="hero__stamp hero__stamp--tl" aria-hidden="true">
+        <div class="hero__stamp-box"></div>
+        <span>ARCHIVE // 2026</span>
+      </div>
+      <div class="hero__stamp hero__stamp--tr" aria-hidden="true">
+        <span>NOCTURNAL CANOPY</span><br>
+        <span>VISUAL ARCHIVE NO. 01</span>
+      </div>
+
+      <div class="container hero__inner">
+        <div class="hero__layout">
+          <div class="hero__copy reveal">
+            <p class="eyebrow"><span class="eyebrow__line"></span> Independent concept artist · 2026</p>
+            <h1 class="hero__title" aria-label="Designing characters with purpose.">
+              <span class="hero__title-script" aria-hidden="true">Designing</span>
+              <span class="hero__title-line" aria-hidden="true">CHARACTERS</span><br>
+              <span class="hero__title-line hero__title-line--outline" aria-hidden="true">WITH</span>
+              <span class="hero__title-line" aria-hidden="true">PURPOSE.</span>
+            </h1>
+            <p class="hero__intro">Building visual identities through silhouette, atmosphere, and quiet narrative detail. Character concept art and visual development.</p>
+            <div class="hero__actions">
+              <a class="text-link text-link--light" href="./about.html">A little about me <span>→</span></a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="hero__vertical" aria-hidden="true">CHARACTER DESIGN — VISUAL DEVELOPMENT — WORLD BUILDING</div>
+      <a class="scroll-cue" href="#intro"><span></span> Scroll to explore</a>
+    </section>
+
+    <section class="intro section-paper" id="intro">
+      <div class="container intro__grid">
+        <p class="eyebrow reveal"><span class="eyebrow__line"></span> 01 / THE APPROACH</p>
+        <div class="intro__content reveal">
+          <h2>Good characters<br>leave a <span class="script-accent">trace.</span></h2>
+          <div class="intro__bottom">
+            <p>I'm Brian Chang, a concept artist focused on character design. I explore how personality, background and purpose can become visual decisions — from silhouette and costume to the smallest prop.</p>
+            <a class="circle-link" href="./about.html" aria-label="Read more about the artist">↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="selected section-mist" id="selected">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div>
+            <p class="eyebrow"><span class="eyebrow__line"></span> 02 / SELECTED WORKS</p>
+            <h2>Made of <span class="script-accent">stories.</span></h2>
+          </div>
+          <a class="text-link" href="./projects.html">View all projects <span>→</span></a>
+        </div>
+        <div class="project-grid project-grid--home" id="featured-projects" aria-live="polite">
+          <div class="loading-state">Loading selected work<span>...</span></div>
+        </div>
+        <div class="home-bottomline">
+          <span>CHARACTER / CREATURE / VISUAL DEVELOPMENT</span>
+          <span>SCROLL — DISCOVER — CONNECT</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="statement section-cerulean scroll-gradient scroll-gradient--subtle">
+      <div class="container statement__inner reveal">
+        <div>
+          <p class="eyebrow eyebrow--light"><span class="eyebrow__line"></span> A VISUAL LANGUAGE</p>
+          <h2>Every detail<br>has a <span class="script-accent">reason.</span></h2>
+        </div>
+        <a class="button button--white" href="./about.html">Let's connect <span>↗</span></a>
+      </div>
+    </section>
+  </main>
+  <div id="project-modal-root"></div>
+  <div id="site-footer"></div>
+</body>
+</html>

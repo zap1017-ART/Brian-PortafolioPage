@@ -1,0 +1,15 @@
+{
+  "artist": {
+    "name": "Brian Chang",
+    "role": "Character Concept Artist",
+    "description": "Character design and visual development.",
+    "logo": "./assets/logos/logo.svg",
+    "email": "hello@mrbuda.art"
+  },
+  "socials": {
+    "instagram": "https://instagram.com/",
+    "artstation": "https://www.artstation.com/",
+    "behance": "https://www.behance.net/",
+    "email": "hello@mrbuda.art"
+  }
+}

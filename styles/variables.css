@@ -1,0 +1,49 @@
+:root {
+  /* Shared colors and fonts: edit these values to restyle the whole site. */
+  --void-black: #080b09;
+  --void-black-rgb: 8, 11, 9;
+  --canopy-black: #0e1310;
+  --canopy-black-rgb: 14, 19, 16;
+  --bark-surface: #151c17;
+  --moss-elevated: #1d2720;
+
+  --marigold-gold: #f4a01c;
+  --marigold-gold-rgb: 244, 160, 28;
+  --sunbeam-amber: #e2b44e;
+  --sunbeam-amber-rgb: 226, 180, 78;
+  --periwinkle-bloom: #84aaf7;
+  --periwinkle-bloom-rgb: 132, 170, 247;
+  --crimson-petal: #e13d5c;
+  --crimson-petal-rgb: 225, 61, 92;
+  --leaf-emerald: #2c6838;
+  --leaf-emerald-rgb: 44, 104, 56;
+  --moss-lime: #74ac34;
+  --moss-lime-rgb: 116, 172, 52;
+  --forest-moss-rgb: 29, 77, 47;
+  --forest-night: #060807;
+  --forest-shadow: #0c140f;
+  --forest-deep: #0b130e;
+  --forest-mid: #16291d;
+  --forest-light: #1c3826;
+  --forest-shade: #16261c;
+
+  --moonlight-text: #eef2ec;
+  --moonlight-text-rgb: 238, 242, 236;
+  --silver-branch: #b5c0b3;
+  --muted-sage: #7a887a;
+
+  --line-subtle: rgba(var(--moonlight-text-rgb), 0.12);
+  --line-strong: rgba(var(--moonlight-text-rgb), 0.24);
+  --glass-dark: rgba(var(--void-black-rgb), 0.86);
+  --glass-card: rgba(var(--canopy-black-rgb), 0.72);
+  --modal-backdrop: rgba(4, 6, 5, 0.86);
+
+  --font-display: "Bebas Neue", Impact, sans-serif;
+  --font-script: "Alex Brush", cursive;
+  --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "Space Mono", monospace;
+
+  --container: 1260px;
+  --gutter: clamp(22px, 5vw, 80px);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}

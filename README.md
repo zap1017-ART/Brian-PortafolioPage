@@ -1,0 +1,63 @@
+# Brian Chang — Character Concept Art Portfolio
+
+A responsive three-page portfolio built with HTML5, CSS3 and Vanilla JavaScript (ES modules). No frontend framework is required.
+
+## Pages
+- `index.html` — Home, introduction and featured work.
+- `projects.html` — Project gallery, category filters and project detail modal.
+- `about.html` — Artist profile, focus areas and contact links.
+
+## Run locally
+Because the project loads JSON using `fetch()`, do not open the HTML files directly with `file://`.
+
+1. Extract the ZIP.
+2. Open the project folder in VS Code.
+3. Run `index.html` with the Live Server extension, or use another local static server.
+4. Visit the local URL shown by your server.
+
+Alternative with Python installed:
+```bash
+python -m http.server 8000
+```
+Then open `http://localhost:8000`.
+
+## Update portfolio content
+- Edit `data/projects.json` to add, remove or update featured projects and archive works.
+- Edit `data/site.json` to update the artist name, email and social links.
+- Place image assets in `assets/images/` and update the corresponding paths in the JSON.
+- Replace `assets/logos/logo.svg` with the final logo if desired.
+
+## Quick visual and text edits
+- **Colors:** edit the palette in `styles/variables.css`. The `*-rgb` companions keep tinted gradients and overlays matched to their base colors.
+- **Fonts:** change the `--font-*` tokens in `styles/variables.css`.
+- **Home sections:** edit the hero, introduction, selected-work heading and closing statement in `index.html`.
+- **About sections:** edit the biography, experience cards and contact text in `about.html`.
+- **About hero background:** adjust its cursor-reactive styling and click ripple in `pages/about.css` and `components/waterInteraction.js`; interaction is disabled for reduced-motion preferences.
+- **Works labels:** edit the category buttons and closing statement in `projects.html`.
+- **Scroll-reactive backgrounds:** sections using `scroll-gradient` share the effect in `components/scrollGradient.js`; `scroll-gradient--subtle` dims it.
+- **Work details:** edit either the `projects` or `archive` list in `data/projects.json`. Keep each work's `category` in sync with a filter label in `projects.html`.
+- **Contact details:** edit `data/site.json`.
+- **New font files:** if you use a font not already loaded, update the Google Fonts link in each page's `<head>` as well as its `--font-*` token in `styles/variables.css`.
+
+The current artwork SVGs are visual placeholders and should be replaced with the artist's own work before publishing.
+
+## API-ready architecture
+All data access is centralized in `services/`.
+- `services/api.js` contains the data-source switch and API base URL.
+- `services/projectService.js` exposes `getProjects()`, `getProjectById()` and `getFeaturedProjects()`.
+- `services/siteService.js` exposes `getSiteInfo()`, `getLogo()` and `getSocialLinks()`.
+
+The current source is local JSON (`DATA_SOURCE = "json"`). When an API is ready, set the source to `"api"`, configure `API_BASE_URL`, and adapt endpoint paths/response shapes in the service layer. UI components should continue receiving plain JavaScript objects.
+
+## Architecture
+- `pages/` — page-specific JavaScript and CSS.
+- `components/` — reusable header, footer, project card, modal and reveal behavior.
+- `services/` — data-access layer.
+- `data/` — dummy JSON content.
+- `styles/` — shared design tokens, global styles and component styles.
+- `assets/` — local placeholder art and logo.
+
+## Notes
+- Google Fonts are loaded online; local fallbacks are provided.
+- Responsive layouts, keyboard activation for project cards, focus states and reduced-motion preference are included.
+- Contact and social URLs in `data/site.json` are sample values; replace them before launch.
