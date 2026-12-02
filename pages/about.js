@@ -4,12 +4,14 @@ import { initReveal } from "../components/reveal.js";
 import { initScrollGradient } from "../components/scrollGradient.js";
 import { initWaterInteraction } from "../components/waterInteraction.js";
 import { getSiteInfo } from "../services/siteService.js";
+import { initContactForm } from "../services/contactService.js";
 
 document.getElementById("site-header").innerHTML = renderHeader("about");
 document.getElementById("site-footer").innerHTML = renderFooter();
 initHeader();
 initScrollGradient(".contact");
 initWaterInteraction(".about-hero");
+initContactForm();
 
 try {
   const site = await getSiteInfo();

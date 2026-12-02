@@ -61,3 +61,16 @@ The current source is local JSON (`DATA_SOURCE = "json"`). When an API is ready,
 - Google Fonts are loaded online; local fallbacks are provided.
 - Responsive layouts, keyboard activation for project cards, focus states and reduced-motion preference are included.
 - Contact and social URLs in `data/site.json` are sample values; replace them before launch.
+
+## Contact form (Web3Forms)
+The About page contact form uses `services/contactService.js` as an adapter to Web3Forms.
+
+1. Create a form/access key at https://web3forms.com and verify the receiving email.
+2. Replace `REPLACE_WITH_YOUR_WEB3FORMS_ACCESS_KEY` in `services/contactService.js` with your Access Key. This key is intended to be public for static websites.
+3. In the Web3Forms dashboard, open the form's settings and **enable hCaptcha** so it is required server-side.
+4. Keep the hCaptcha container (`.h-captcha[data-captcha="true"]`) and the Web3Forms client helper script in `about.html`.
+5. Deploy, then test a successful submission and a submission without CAPTCHA.
+
+Free plan protections used: Web3Forms server-side spam checks, hCaptcha, and a hidden honeypot. Domain restriction, Cloudflare Turnstile, and reCAPTCHA are not included in the Free plan according to the current Web3Forms pricing/docs. The adapter sends JSON via fetch and displays inline success/error states.
+
+**Security note:** A client-side static site cannot keep its access key secret or implement reliable per-IP rate limiting. The access key is safe to expose by Web3Forms design, but configure hCaptcha as mandatory in the dashboard. Avoid collecting sensitive information through this form.

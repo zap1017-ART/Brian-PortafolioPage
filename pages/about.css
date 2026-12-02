@@ -225,8 +225,13 @@
   z-index: 1;
   display: grid;
   grid-template-columns: 1.1fr 0.9fr;
-  align-items: end;
+  align-items: stretch;
   gap: 60px;
+}
+
+.contact__intro {
+  display: flex;
+  flex-direction: column;
 }
 
 .contact h2 {
@@ -235,7 +240,7 @@
 }
 
 .contact__details {
-  max-width: 420px;
+  max-width: 520px;
 }
 
 .contact__details > p {
@@ -244,9 +249,14 @@
   color: var(--silver-branch);
 }
 
+.contact__links {
+  margin-top: auto;
+  padding-top: clamp(40px, 6vw, 80px);
+}
+
 .contact-email {
   display: inline-block;
-  margin: 18px 0 26px;
+  margin: 0 0 22px;
   padding-bottom: 6px;
   border-bottom: 1px solid rgba(var(--marigold-gold-rgb), 0.55);
   font-family: var(--font-script);
@@ -297,3 +307,151 @@
   .service-row { min-height: 230px; padding: 24px; }
 }
 
+
+/* Contact form */
+.contact-form {
+  display: grid;
+  gap: 18px;
+  margin: 28px 0 0;
+  padding: clamp(20px, 3vw, 32px);
+  border: 1px solid rgba(var(--moonlight-text-rgb), 0.2);
+  background: rgba(var(--void-black-rgb), 0.48);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.18);
+  backdrop-filter: blur(12px);
+}
+
+.contact-form__topline {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line-subtle);
+  color: var(--marigold-gold);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+}
+
+.contact-form__topline span:last-child {
+  color: var(--muted-sage);
+  text-align: right;
+}
+
+.contact-form__fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 14px;
+}
+
+.contact-form__field {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+}
+
+.contact-form__field--full {
+  grid-column: 1 / -1;
+}
+
+.contact-form label {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--moonlight-text);
+}
+
+.contact-form label span {
+  opacity: 0.65;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.contact-form input:not([type="checkbox"]),
+.contact-form textarea {
+  width: 100%;
+  padding: 12px 13px;
+  border: 1px solid rgba(var(--moonlight-text-rgb), 0.2);
+  border-radius: 0;
+  background: rgba(var(--moonlight-text-rgb), 0.04);
+  color: var(--moonlight-text);
+  font: 12px/1.7 var(--font-body);
+  outline: none;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+  color: rgba(var(--moonlight-text-rgb), 0.48);
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: var(--marigold-gold);
+  background: rgba(var(--moonlight-text-rgb), 0.07);
+}
+
+.contact-form textarea {
+  resize: vertical;
+  min-height: 130px;
+}
+
+.contact-form__honeypot {
+  position: absolute !important;
+  left: -10000px !important;
+  width: 1px !important;
+  height: 1px !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+.contact-form .h-captcha {
+  margin: 0;
+  max-width: 100%;
+}
+
+.contact-form__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+}
+
+.contact-form__submit {
+  justify-self: start;
+  margin: 0;
+}
+
+.contact-form__submit:disabled {
+  opacity: 0.55;
+  cursor: wait;
+  transform: none;
+}
+
+.contact-form__status {
+  flex: 1 1 160px;
+  min-height: 1.5em;
+  margin: 0 !important;
+  font-size: 11px !important;
+  line-height: 1.6 !important;
+}
+
+.contact-form__status[data-state="success"] { color: #c9f5d5; }
+.contact-form__status[data-state="error"] { color: #ffd0c9; }
+.contact-form__status[data-state="pending"] { color: var(--moonlight-text); }
+
+@media (max-width: 600px) {
+  .contact-form__fields { grid-template-columns: 1fr; }
+  .contact-form__field--full { grid-column: auto; }
+}
+
+@media (max-width: 480px) {
+  .contact-form__topline { font-size: 8px; }
+  .contact-form .h-captcha { transform-origin: left top; }
+}
+
+@media (min-width: 801px) {
+  .contact__intro { padding-top: clamp(60px, 6.1vw, 77px); }
+  .contact__links { margin-bottom: clamp(128px, 12vw, 160px); }
+}
