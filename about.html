@@ -67,37 +67,24 @@
         <div class="contact__details">
           <p>Have a character, world or idea you'd like to bring to life? I'd love to hear about it.</p>
           <form class="contact-form" id="contact-form" novalidate>
-            <div class="contact-form__topline">
-              <span>PROJECT INQUIRY</span>
-              <span>OPEN FOR COLLABORATION</span>
-            </div>
-            <div class="contact-form__fields">
-              <div class="contact-form__field">
-                <label for="contact-name">Your name</label>
-                <input id="contact-name" name="name" type="text" autocomplete="name" maxlength="100" required placeholder="Name">
-              </div>
-              <div class="contact-form__field">
-                <label for="contact-sender-email">Your email</label>
-                <input id="contact-sender-email" name="email" type="email" autocomplete="email" maxlength="254" required placeholder="you@example.com">
-              </div>
-              <div class="contact-form__field contact-form__field--full">
-                <label for="contact-subject">Subject <span>(optional)</span></label>
-                <input id="contact-subject" name="subject" type="text" maxlength="150" placeholder="Project inquiry">
-              </div>
-              <div class="contact-form__field contact-form__field--full">
-                <label for="contact-message">Your message</label>
-                <textarea id="contact-message" name="message" rows="5" maxlength="5000" required placeholder="Tell me a little about your idea..."></textarea>
-              </div>
-            </div>
+            <label for="contact-name">Your name</label>
+            <input id="contact-name" name="name" type="text" autocomplete="name" maxlength="100" required placeholder="Name">
+
+            <label for="contact-sender-email">Your email</label>
+            <input id="contact-sender-email" name="email" type="email" autocomplete="email" maxlength="254" required placeholder="you@example.com">
+
+            <label for="contact-subject">Subject <span>(optional)</span></label>
+            <input id="contact-subject" name="subject" type="text" maxlength="150" placeholder="Project inquiry">
+
+            <label for="contact-message">Your message</label>
+            <textarea id="contact-message" name="message" rows="5" maxlength="5000" required placeholder="Tell me a little about your idea..."></textarea>
 
             <!-- Web3Forms honeypot: real users should never fill this field. -->
             <input class="contact-form__honeypot" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
 
             <div class="h-captcha" data-captcha="true" data-theme="dark"></div>
-            <div class="contact-form__actions">
-              <button class="button button--sky contact-form__submit" type="submit"><span>Send message ↗</span></button>
-              <p class="contact-form__status" id="contact-form-status" role="status" aria-live="polite"></p>
-            </div>
+            <button class="button button--sky contact-form__submit" type="submit"><span>Send message ↗</span></button>
+            <p class="contact-form__status" id="contact-form-status" role="status" aria-live="polite"></p>
           </form>
         </div>
       </div>

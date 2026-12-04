@@ -4,6 +4,7 @@ import { initReveal } from "../components/reveal.js";
 import { initScrollGradient } from "../components/scrollGradient.js";
 import { initWaterInteraction } from "../components/waterInteraction.js";
 import { getSiteInfo } from "../services/siteService.js";
+import { getSupabasePublicUrl } from "../services/supabaseStorage.js";
 import { initContactForm } from "../services/contactService.js";
 
 document.getElementById("site-header").innerHTML = renderHeader("about");
@@ -15,6 +16,10 @@ initContactForm();
 
 try {
   const site = await getSiteInfo();
+  const portraitImg = document.querySelector(".about-hero__image img");
+  if (portraitImg && site.artist?.portrait) {
+    portraitImg.src = getSupabasePublicUrl(site.artist.portrait);
+  }
   const email = site.artist?.email || site.socials?.email || "contact@example.com";
   const emailLink = document.getElementById("contact-email");
   emailLink.textContent = `${email} ↗`;

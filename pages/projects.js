@@ -21,19 +21,72 @@ const statementTitle = document.getElementById("kinetic-statement");
 
 let allProjects = [];
 let extendedStudies = [];
-let activeFilter = "";
+let activeFilter = "all";
 let expandedArchive = false;
+
+function groupThreeDimensionalWorks(projects) {
+  const groupedProjects = [];
+  const groups = new Map();
+
+  projects.forEach(project => {
+    if (project.category !== "3D" || !project.storagePath) {
+      groupedProjects.push(project);
+      return;
+    }
+
+    const pathParts = project.storagePath.split("/");
+    if (pathParts.length < 3) {
+      if (project.title === "Portfolio Study") {
+        const title = `3D Study ${pathParts[1].replace(/\.[^.]+$/, "")}`;
+        groupedProjects.push({ ...project, title, imageAlt: title });
+      } else {
+        groupedProjects.push(project);
+      }
+      return;
+    }
+
+    const folder = pathParts[1];
+    const groupKey = folder;
+    let group = groups.get(groupKey);
+
+    if (!group) {
+      const title = folder.replace(/[-_]+/g, " ").replace(/\b\w/g, char => char.toUpperCase());
+      group = {
+        ...project,
+        id: `3d-group-${groupKey.replace(/[^a-zA-Z0-9_-]/g, "-")}`,
+        title,
+        imageAlt: `${title} image collection`,
+        description: "",
+        images: []
+      };
+      groups.set(groupKey, group);
+      groupedProjects.push(group);
+    }
+
+    group.images.push({
+      src: project.cover || project.thumbnail || "",
+      alt: project.imageAlt || project.title
+    });
+    group.description = `${group.title} — ${group.images.length} original 3D artwork images.`;
+  });
+
+  return groupedProjects;
+}
 
 function renderWorkTile(project, index) {
   const image = project.thumbnail || project.cover || "";
+  const imageCount = project.images?.length || 0;
+  const accessibleLabel = imageCount > 1
+    ? `View ${imageCount} images in ${project.title}`
+    : `View ${project.title}`;
   return `
-    <article class="work-tile" data-project-id="${escapeHTML(project.id)}" tabindex="0" role="button" aria-label="View ${escapeHTML(project.title)}">
+    <article class="work-tile" data-project-id="${escapeHTML(project.id)}" tabindex="0" role="button" aria-label="${escapeHTML(accessibleLabel)}">
       <div class="work-tile__media">
         <img src="${escapeHTML(image)}" alt="${escapeHTML(project.imageAlt || project.title)}" loading="${index < 6 ? "eager" : "lazy"}">
         <div class="work-tile__caption">
           <div>
             <h3 class="work-tile__title">${escapeHTML(project.title)}</h3>
-            <span class="work-tile__meta">${escapeHTML(project.category || "Concept Art")}</span>
+            <span class="work-tile__meta">${escapeHTML(project.category || "Concept Art")}${imageCount > 1 ? ` · ${imageCount} images` : ""}</span>
           </div>
           <span class="work-tile__year">${escapeHTML(String(project.year || ""))}</span>
         </div>
@@ -43,6 +96,7 @@ function renderWorkTile(project, index) {
 
 function getCurrentPool() {
   const basePool = expandedArchive ? [...allProjects, ...extendedStudies] : [...allProjects];
+  if (!activeFilter || activeFilter === "all") return basePool;
   return basePool.filter(project => project.category === activeFilter);
 }
 
@@ -53,16 +107,16 @@ function renderColumns() {
   });
 
   if (loadMoreRow) {
-    loadMoreRow.hidden =
-      !activeFilter || !extendedStudies.some(project => project.category === activeFilter);
+    const hasArchiveForFilter =
+      !activeFilter || activeFilter === "all"
+        ? extendedStudies.length > 0
+        : extendedStudies.some(project => project.category === activeFilter);
+    loadMoreRow.hidden = !hasArchiveForFilter;
   }
 
-  if (!activeFilter || !visible.length) {
+  if (!visible.length) {
     if (cols[1]) {
-      const message = activeFilter
-        ? "No works in this category yet."
-        : "Choose a category to view works.";
-      cols[1].innerHTML = `<p class="loading-state" style="text-align:center;">${message}</p>`;
+      cols[1].innerHTML = `<p class="loading-state" style="text-align:center;">No works in this category yet.</p>`;
     }
     return;
   }
@@ -117,7 +171,7 @@ function observeTiles() {
   tiles.forEach(t => tileObserver.observe(t));
 }
 
-// Bidirectional 3-Column Scroll Parallax Engine (matches video's differential column velocity)
+// Bidirectional 3-Column Scroll Parallax Engine
 function initColumnParallax() {
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reducedMotion) return;
@@ -144,7 +198,6 @@ function initColumnParallax() {
       col.style.transform = `translate3d(0, ${translateY.toFixed(2)}px, 0)`;
     });
 
-    // Kinetic bottom statement reveal ("WE DESIGN" slides up as user reaches bottom)
     if (statementTitle) {
       const sRect = statementTitle.getBoundingClientRect();
       if (sRect.top < window.innerHeight * 0.88) {
@@ -177,11 +230,12 @@ function initColumnParallax() {
   tick();
 }
 
-// Load Projects & Wire Interactions
+// Load Projects from Supabase Storage `portafolio` bucket (with JSON fallback)
 try {
   const catalog = await getProjectCatalog();
-  allProjects = catalog.projects;
-  extendedStudies = catalog.archive;
+  const groupedProjects = groupThreeDimensionalWorks([...catalog.projects, ...catalog.archive]);
+  allProjects = groupedProjects.slice(0, 9);
+  extendedStudies = groupedProjects.slice(9);
   renderColumns();
   initColumnParallax();
 } catch (error) {
@@ -195,10 +249,12 @@ document.getElementById("project-filters")?.addEventListener("click", event => {
   const button = event.target.closest("[data-filter]");
   if (!button) return;
   const updateFilter = () => {
-    activeFilter = button.dataset.filter;
-    document.getElementById("project-filters").classList.add("is-compact");
+    const clickedFilter = button.dataset.filter;
+    // Clicking the already-active category toggles back to showing all works
+    activeFilter = activeFilter === clickedFilter ? "all" : clickedFilter;
+    document.getElementById("project-filters").classList.toggle("is-compact", activeFilter !== "all");
     document.querySelectorAll(".filter-button").forEach(item => {
-      item.classList.toggle("is-active", item === button);
+      item.classList.toggle("is-active", item.dataset.filter === activeFilter);
     });
     renderColumns();
   };

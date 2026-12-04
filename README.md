@@ -74,3 +74,19 @@ The About page contact form uses `services/contactService.js` as an adapter to W
 Free plan protections used: Web3Forms server-side spam checks, hCaptcha, and a hidden honeypot. Domain restriction, Cloudflare Turnstile, and reCAPTCHA are not included in the Free plan according to the current Web3Forms pricing/docs. The adapter sends JSON via fetch and displays inline success/error states.
 
 **Security note:** A client-side static site cannot keep its access key secret or implement reliable per-IP rate limiting. The access key is safe to expose by Web3Forms design, but configure hCaptcha as mandatory in the dashboard. Avoid collecting sensitive information through this form.
+
+## Supabase Storage (`portafolio` bucket)
+The portfolio is wired to load images directly from your Supabase project (`ucodpqrfyyvftfbxywcx`) and Storage bucket **`portafolio`** via `services/supabaseStorage.js`.
+
+### How it works
+1. **Automatic Bucket Discovery:** On load, `services/projectService.js` queries the `portafolio` bucket root and category subfolders:
+   - `character-design/` → **Character Design**
+   - `3d/` (including nested folders) → **3D**, grouped by subfolder in Works; clicking a group opens its full-resolution images with previous/next controls
+   - `prop-design/` → **Prop Design**
+   - `illustration/` → **Illustration**
+   - `other/` (or root-level images) → **Other** / **Character Design**
+2. **Automatic Titles & Public URLs:** File names like `01_ashen-guard.png` are automatically formatted into `"Ashen Guard"` and served from `https://ucodpqrfyyvftfbxywcx.supabase.co/storage/v1/object/public/portafolio/...`.
+3. **Custom Metadata Overrides (Optional):** If you want custom descriptions, years, or tags for specific bucket images, add `"supabasePath": "character-design/my-art.png"` to an entry in `data/projects.json`.
+4. **Supabase Bucket Policy Requirement:**
+   - Make sure the **`portafolio`** bucket is set to **Public** in Supabase Storage (`Storage → portafolio → Edit bucket → Public bucket: ON`).
+   - To allow the browser to auto-list uploaded images without manual JSON edits, add a **SELECT** policy on `storage.objects` for `bucket_id = 'portafolio'` (under `Storage → Policies`). If bucket listing is disabled, the site automatically falls back to `data/projects.json` (where you can still reference files via `"supabasePath"`).
